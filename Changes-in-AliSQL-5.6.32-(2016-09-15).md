@@ -83,7 +83,7 @@ compressed using zlib. Currently blob/text/varchar/varbinary are supported.
     Dynamic Variable     | YES
     Permitted Values     | [0, 9]
     Default              | 6
-    Descirbe             | Compression level used for compress-format column.  0 is no compression  ,1 is fastest, 9 is best compression and default is 6
+    Description          | Compression level used for compress-format column.  0 is no compression  ,1 is fastest, 9 is best compression and default is 6
 
 2. innodb_rds_column_zip_threshold
 
@@ -93,7 +93,7 @@ compressed using zlib. Currently blob/text/varchar/varbinary are supported.
    Dynamic Variable     | YES
    Permitted Values     | [1, ULONG_MAX]
    Default              | 96
-   Descirbe             | Compress the column if the data length exceeds this value
+   Description          | Compress the column if the data length exceeds this value
 
 3. innodb_rds_column_zlib_strategy
 
@@ -103,7 +103,7 @@ compressed using zlib. Currently blob/text/varchar/varbinary are supported.
    Dynamic Variable     | YES
    Permitted Values     | [0, 4]
    Default              | 0
-   Descirbe             | control the zlib strategy
+   Description          | control the zlib strategy
 
 4. innodb_rds_column_zlib_wrap
 
@@ -113,7 +113,7 @@ compressed using zlib. Currently blob/text/varchar/varbinary are supported.
    Dynamic Variable     | YES
    Permitted Values     | [OFF, ON]
    Default              | ON
-   Descirbe             | control if the compressed data is wrapped
+   Description          | control if the compressed data is wrapped
 
 5. innodb_rds_column_zip_mem_use_heap
 
@@ -123,7 +123,7 @@ compressed using zlib. Currently blob/text/varchar/varbinary are supported.
    Dynamic Variable     | YES
    Permitted Values     | [OFF, ON]
    Default              | OFF
-   Descirbe             | alloc memory from prebuilt->compress_heap for zlib during compress/decompress
+   Description          | alloc memory from prebuilt->compress_heap for zlib during compress/decompress
 
 **Usage:**
 
@@ -175,7 +175,7 @@ returned to client.
    Dynamic Variable     | YES
    Permitted Values     | [0, 50000]
    Default              | 0
-   Descirbe             | When threads_running exceeds this limit, query that isn't in active transaction should quit.
+   Description          | When threads_running exceeds this limit, query that isn't in active transaction should quit.
 
 2. rds_threads_running_ctl_mode
 
@@ -185,7 +185,7 @@ returned to client.
    Dynamic Variable     | YES
    Permitted Values     | [SELECTS, ALL, 0]
    Default              | 0
-   Descirbe             | Control which statements will be affected by threads running control
+   Description          | Control which statements will be affected by threads running control
 
 **Usage:**
 
@@ -207,7 +207,7 @@ Terminate idle transactions safely in server layer by setting up socket timeout 
    Dynamic Variable     | YES
    Permitted Values     | [0, LONG_TIMEOUT]
    Default              | 0
-   Descirbe             | The number of seconds the server waits for idle transaction
+   Description          | The number of seconds the server waits for idle transaction
 
 2. trx_readonly_idle_timeout
 
@@ -217,7 +217,7 @@ Terminate idle transactions safely in server layer by setting up socket timeout 
    Dynamic Variable     | YES
    Permitted Values     | [0, LONG_TIMEOUT]
    Default              | 0
-   Descirbe             | The number of seconds the server waits for readonly idle transaction
+   Description          | The number of seconds the server waits for readonly idle transaction
 
 3. trx_changes_idle_timeout
 
@@ -227,7 +227,7 @@ Terminate idle transactions safely in server layer by setting up socket timeout 
    Dynamic Variable     | YES
    Permitted Values     | [0, LONG_TIMEOUT]
    Default              | 0
-   Descirbe             | The number of seconds the server waits for not-readonly idle transaction
+   Description          | The number of seconds the server waits for not-readonly idle transaction
 
 **Usage:**
 
@@ -252,7 +252,7 @@ as far as index evaluation concerned,
    Dynamic Variable     | YES
    Permitted Values     | [OFF, ON]
    Default              | OFF
-   Descirbe             | Control TABLE_STATISTICS
+   Description          | Control TABLE_STATISTICS
 
 2. rds_indexstat
 
@@ -262,7 +262,7 @@ as far as index evaluation concerned,
    Dynamic Variable     | YES
    Permitted Values     | [OFF, ON]
    Default              | OFF
-   Descirbe             | Control INDEX_STATISTICS
+   Description          | Control INDEX_STATISTICS
 
 **Usage:**
 
@@ -292,7 +292,7 @@ Provide a way to control IOPS for one sql through rds_sql_max_iops.
    Dynamic Variable     | YES
    Permitted Values     | [0, ULONG_MAX]
    Default              | 0
-   Descirbe             | Control TABLE_STATISTICS
+   Description          | Control TABLE_STATISTICS
 
 **Usage:**
 
@@ -310,15 +310,56 @@ Only SELECT, UPDATE, DELETE can be limited.
 
 **Parameters:**
 
-1. rds_sql_max_iops
+1. rds_sql_select_filter
 
-   System Variable Name | rds_sql_max_iops
+   System Variable Name | rds_sql_select_filter
    ---------------------|--------------------------
-   Variable Scope       | session
+   Variable Scope       | global
    Dynamic Variable     | YES
-   Permitted Values     | [0, ULONG_MAX]
+   Permitted Values     | String
    Default              | 0
-   Descirbe             | Control TABLE_STATISTICS
+   Description          | Used to add/remove a SQL filter item for SELECT
+
+2. rds_sql_update_filter
+
+   System Variable Name | rds_sql_update_filter
+   ---------------------|--------------------------
+   Variable Scope       | global
+   Dynamic Variable     | YES
+   Permitted Values     | String
+   Default              | 0
+   Description          | Used to add/remove a SQL filter item for UPDATE
+
+
+3. rds_sql_delete_filter
+
+   System Variable Name | rds_sql_delete_filter
+   ---------------------|--------------------------
+   Variable Scope       | global
+   Dynamic Variable     | YES
+   Permitted Values     | String
+   Default              | 0
+   Descirbe             | Used to add/remove a SQL filter item for DELETE
+
+4. rds_reset_all_filter
+
+   System Variable Name | rds_reset_all_filter
+   ---------------------|--------------------------
+   Variable Scope       | global
+   Dynamic Variable     | YES
+   Permitted Values     | String
+   Default              | 0
+   Description          | Delete all sql filters immediately
+
+5. rds_filter_key_cmp_in_order
+
+   System Variable Name | rds_filter_key_cmp_in_order
+   ---------------------|--------------------------
+   Variable Scope       | global
+   Dynamic Variable     | YES
+   Permitted Values     | [OFF, ON]
+   Default              | OFF
+   Description          | If enabled, then match keys stored in filter list in order
 
 **Usage:**
 
@@ -377,7 +418,7 @@ nontransactional storage engine with transactional ones.
    Dynamic Variable     | YES
    Permitted Values     | [OFF, ON]
    Default              | OFF
-   Descirbe             | Allow executing CREATE TABLE AS SELECT or mixed engine transactions if enabled.
+   Description          | Allow executing CREATE TABLE AS SELECT or mixed engine transactions if enabled.
 
 **Usage:**
 
@@ -558,7 +599,7 @@ tickets, i.e
    Dynamic Variable     | YES                                              
    Permitted Values     | [FALSE, TRUE]                                    
    Default              | FALSE                                            
-   Descirbe             | Whether to enable the adaptive tickets algorithm 
+   Description          | Whether to enable the adaptive tickets algorithm 
 
 2. innodb_rds_min_concurrency_tickets
 
@@ -568,7 +609,7 @@ tickets, i.e
    Dynamic Variable     | YES                                                                                  
    Permitted Values     | [1, ULONG_MAX]                                                                       
    Default              | 50                                                                                   
-   Descirbe             | The lower bound of the concurrency_tickets when rds_adaptive_tickets_algo is enabled 
+   Description          | The lower bound of the concurrency_tickets when rds_adaptive_tickets_algo is enabled 
 
 **Usage:**
 
@@ -642,7 +683,7 @@ control the partition number of the latch.
    Dynamic Variable     | NO                                           
    Permitted Values     | [1, 512]                                     
    Default              | 8                                            
-   Descirbe             | The partition number of the btr_search_latch 
+   Description          | The partition number of the btr_search_latch 
 
 **Usage:**
 
@@ -673,7 +714,7 @@ the life cycle of GTID.
    Dynamic Variable     | YES                                                                    
    Permitted Values     | [OFF, ON]                                                              
    Default              | OFF                                                                    
-   Descirbe             | Add gtid into gtid_executed before flushing binlog from cache to file. 
+   Description          | Add gtid into gtid_executed before flushing binlog from cache to file. 
 
 **Usage:**
 

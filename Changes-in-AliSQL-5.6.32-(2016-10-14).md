@@ -1,4 +1,4 @@
-# AliSQL 5.6.32 Release Notes (2016-10-15)
+# AliSQL 5.6.32 Release Notes (2016-10-14)
 
 ## Abstract
 
@@ -49,5 +49,5 @@ Description          | enable the ic_reduce strategy when using hint
 **Usage:**
 
 ```SQL
-update COMMIT_ON_SUCCESS ROLLBACK_ON_FAIL QUEUE_ON_PK 1 TARGET_AFFECT_ROW 1 t1 set c=c-1 where id=1;
+update COMMIT_ON_SUCCESS ROLLBACK_ON_FAIL QUEUE_ON_PK 100 TARGET_AFFECT_ROW 1 t1 set c=c-1 where id=100;
 ```

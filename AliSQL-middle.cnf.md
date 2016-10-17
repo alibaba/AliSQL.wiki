@@ -1,3 +1,4 @@
+```
 [mysqld]
 socket = /home/alisql/data3029/tmp/mysql.sock
 datadir = /home/alisql/data3029/dbs3029
@@ -229,3 +230,4 @@ basedir = /opt/alisql
 
 [mysql_install_db]
 basedir = /opt/alisql
+```

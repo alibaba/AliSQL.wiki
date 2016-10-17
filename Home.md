@@ -4,6 +4,9 @@
 
 ## AliSQL my.cnf
 * [[AliSQL-8C-16G.cnf]]
+* [[AliSQL-small.cnf]]
+* [[AliSQL-middle.cnf]]
+* [[AliSQL-large.cnf]]
 
 ## Performance Benchmark
 * [[AliSQL-Performance-benchmark]]

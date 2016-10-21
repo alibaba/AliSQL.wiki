@@ -73,4 +73,4 @@ end
 
 1. make sure your sysbench version is >= 0.5
 2. put alisql_in.lua under `sysbench/tests/db/`, i.e. the same directory as oltp.lua
-3. `prepare`,`run` and `clean` command as usual, an `--oltp_inventory_mysql_type=alisql` extra option is provided for alisql
+3. `prepare`,`run` and `cleanup` command as usual, an `--oltp_inventory_mysql_type=alisql` extra option is provided for alisql

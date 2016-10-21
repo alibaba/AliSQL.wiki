@@ -33,16 +33,20 @@ AliSQL采用RDS配置的8C-16G的规格进行测试，具体参数参考AliSQL-8
 打开Server层排队的开关：set global rds_ic_reduce_hint_enable=ON  
 
 ## 测试脚本  
-测试采用sysbench标准测试，测试场景为alisql_ic.lua    
-update COMMIT_ON_SUCCESS ROLLBACK_ON_FAIL QUEUE_ON_PK 1 TARGET_AFFECT_ROW 1 t1 set c=c-1 where id=1;  
+测试采用sysbench标准测试，测试场景为[[alisql_ic.lua]]  
+update COMMIT_ON_SUCCESS ROLLBACK_ON_FAIL QUEUE_ON_PK 1 TARGET_AFFECT_ROW 1 t1 set c=c+1 where id=1;  
 
 Sysbench主要参数：  
+
+```
 --max-requests=0  
 --max-time=900  
---oltp_tables_count=20  
---oltp_table_size=200000  
+--oltp_tables_count=1 or 8
+--oltp_table_size=1  
 --report-interval=10  
---num-threads=$count  
+--num-threads=$count 
+--oltp_inventory_mysql_type=alisql // needed for AliSQL
+```
 
 ## 测试对比和结果  
 本次测试共对比了两个版本， AliSQL 5.6.32，Oracle 5.6.32。  

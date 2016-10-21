@@ -61,7 +61,10 @@ function event(thread_id)
   end
 
   if not oltp_skip_trx then
-    db_query(commit_query)
+    -- AliSQL commit automatically on success
+    if (oltp_inventory_mysql_type ~= "alisql") then
+      db_query(commit_query)
+    end
   end
 end
 ```

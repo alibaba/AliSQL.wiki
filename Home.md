@@ -13,3 +13,5 @@
 * [[AliSQL-Performance-benchmark-for-inventory]]
 
 
+## Related Resources
+* [Database Kernel Monthly](http://mysql.taobao.org/monthly/)

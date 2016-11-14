@@ -16,6 +16,7 @@
 
 ## AliSQLBackup
 * [AliSQLBackup](https://github.com/alibaba/AliSQLBackup)
+* [AliSQLBackup.wiki](https://github.com/alibaba/AliSQLBackup/wiki)
 
 ## Related Resources
 * [Database Kernel Monthly](http://mysql.taobao.org/monthly/)

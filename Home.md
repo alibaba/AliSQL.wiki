@@ -1,4 +1,5 @@
 ## AliSQL Releases
+* [[Changes-in-AliSQL-5.6.32-(2016-11-11)]]
 * [[Changes-in-AliSQL-5.6.32-(2016-10-14)]]
 * [[Changes-in-AliSQL-5.6.32-(2016-09-15)]]
 
@@ -12,6 +13,9 @@
 * [[AliSQL-Performance-benchmark]]
 * [[AliSQL-Performance-benchmark-for-inventory]]
 
+
+## AliSQLBackup
+* [AliSQLBackup](https://github.com/alibaba/AliSQLBackup)
 
 ## Related Resources
 * [Database Kernel Monthly](http://mysql.taobao.org/monthly/)

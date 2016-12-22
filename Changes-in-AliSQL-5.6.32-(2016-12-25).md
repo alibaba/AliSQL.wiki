@@ -5,8 +5,8 @@
 AliSQL Christmas Release included several important features;  
 Firstly about upgrading, with gtid mode we supply a  way to replicate from lower version, such as 5.1/5.5 version,
 through that, it will be very convenient to upgrade onto 5.6 version.  
-Secondly about replication, Based on schema level parallel replication, we supply another option, as table level to
-improve the parallelism, effectly decrease slave delay.  
+Secondly about replication, based on schema level parallel replication, we supply another option, as table level to
+improve the parallelism, effectively decrease slave delay.  
 At last, it is a new SET command to modify executed_gtid_set dynamically.  
 
 
@@ -50,14 +50,14 @@ replicating capability of slave. However, the original MTS only support
 distributing in schema level, which limits the parallelism of worker threads.
 
 For example, if all updates on master is under one schema, there will be
-only one worker applying events, and degenerate to signle thread replication.
+only one worker applying events, and degenerate to single thread replication.
 
 To solve this problem, we add a new distributing level, table mode.
 In the new mode, events can be distributing to different workers as long as
-different tables is involed.
+different tables is involved.
 
 A new global option "slave_pr_mode" is introduced, which can be configured as:
-1. schema, distributing in schema mode, same as origial;
+1. schema, distributing in schema mode, same as original;
 2. table, distributing in table mode.
 
 Note: if changed dynamically, please remember to restart SQL thread,

@@ -21,6 +21,13 @@
 * [[AliSQL-Performance-benchmark]]
 * [[AliSQL-Performance-benchmark-for-inventory]]
 
+## Docker image
+* start a AliSQL instance:
+  ```
+  docker pull alisql/alisql
+  docker run --name some-alisql -e MYSQL_ROOT_PASSWORD=my-secret-pw -d -P alisql/alisql
+  ```
+  See https://hub.docker.com/r/alisql/alisql/ for more details.
 
 ## AliSQLBackup
 * [AliSQLBackup](https://github.com/alibaba/AliSQLBackup)

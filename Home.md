@@ -1,4 +1,5 @@
 ## AliSQL Releases
+* [[Changes-in-AliSQL-5.6.32-(2018-01-24)]]
 * [[Changes-in-AliSQL-5.6.32-(2017-10-10)]]
 * [[Changes-in-AliSQL-5.6.32-(2017-07-16)]]
 * [[Changes-in-AliSQL-5.6.32-(2017-05-04)]]

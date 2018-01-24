@@ -1,8 +1,8 @@
-# AliSQL 5.6.32 Release Note (2018-01-23)
+# AliSQL 5.6.32 Release Note (2018-01-24)
 
 ## Abstract
 
-Here are the AliSQL (20180123) Release Notes:
+Here are the AliSQL (20180124) Release Notes:
 
 **1. Support CPU_TIME metrics**
 

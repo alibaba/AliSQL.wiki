@@ -1,4 +1,5 @@
 ## AliSQL Releases
+* [[Changes-in-AliSQL-5.6.32-(2018-05-01)]]
 * [[Changes-in-AliSQL-5.6.32-(2018-01-24)]]
 * [[Changes-in-AliSQL-5.6.32-(2017-10-10)]]
 * [[Changes-in-AliSQL-5.6.32-(2017-07-16)]]
@@ -10,8 +11,8 @@
 * [[Changes-in-AliSQL-5.6.32-(2016-09-15)]]
 
 ## AliSQL Sequence engine
-* [[AliSQL-Sequence-Doc_C]](Simplified Chinese)
-* [[AliSQL-Sequence-Doc_E]](English)
+* [[AliSQL-Sequence-Doc_C]] (Simplified Chinese)
+* [[AliSQL-Sequence-Doc_E]] (English)
 
 ## AliSQL my.cnf
 * [[AliSQL-8C-16G.cnf]]
